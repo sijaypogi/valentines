@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine Invitation</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-width: 400px;
+        z-index: 10; /* makes sure it's above hearts */
+        position: relative;
+    }
+
+    h1 {
+        color: #e91e63;
+    }
+
+    p {
+        color: #555;
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        background-color: #e91e63;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background-color: #c2185b;
+        transform: scale(1.1);
+    }
+
+    .hidden-message {
+        display: none;
+        margin-top: 20px;
+        font-size: 18px;
+        color: #e91e63;
+        font-weight: bold;
+    }
+
+    .heart {
+        position: absolute;
+        color: #ff4d6d;
+        animation: float 6s linear infinite;
+        pointer-events: none; /* THIS FIXES THE BUTTON ISSUE */
+    }
+
+    @keyframes float {
+        0% {transform: translateY(100vh); opacity: 1;}
+        100% {transform: translateY(-10vh); opacity: 0;}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Will You Be My Valentine? ❤️</h1>
+    <p>
+    </p>
+    <button class="btn" onclick="showMessage()">YES</button>
+
+    <div class="hidden-message" id="loveMessage">
+        YEYYYYYYYYYYYYY!!!!!! 
+        hiii babyyyy!! 
+        mwehehehe ano subong hw? may ano hw? chos AHHAHHAHHWAW happy happy valentines babyyy koo!! i love u so so muchhh tani uhmm u knoww madugay pata and forever na this ah AJHHAHAAHHAHA so yea thankyou for staying saton bisan damo ko sala simo and im sorry sa mga sala ko poo im trying to be better naman po kasi i love youuu. I love youuu so so muchh gd ya pakasal na ta bi pwede na? AJHHWDHAWDHAH lala tani magkitaay nata tani mag timing mga oras naton sa isa't isa then yup HAPPY HAPPY VALENTINES BABYY I LOVE YOUUU SO SO MUCHHHH HEHEH BAL AN KO GASUNGGOD KA NA NAMAN KAY WALA NA NAMAN KO NAG KADTO DAN HEHEHEHE MABAWI NAKO NEXT WEEK DI NAKO MAG ABSENT POOO I LOVE YOUU MEMHWMEHMWMEHMWEMHMWEH ❤
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("loveMessage").style.display = "block";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
